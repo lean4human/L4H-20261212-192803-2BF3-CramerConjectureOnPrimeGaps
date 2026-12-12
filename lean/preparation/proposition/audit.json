@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文的第一项对应本站的下标零，最初一对素数是二和三。",
+      "clause": "prime-enumeration",
+      "conclusion": "本项与下一项构成实际素数序列中的一对相邻素数。",
+      "definitions": "Lean 的递增素数枚举依次给出二、三、五，分别对应下标零、一、二。",
+      "dependencies": "此处使用 Mathlib 的自然数素性和递增枚举。上游文件也明确采用相同的下标约定。",
+      "hypotheses": "枚举的谓词是素性，严格递增性来自按自然数顺序枚举。",
+      "nonvacuity": "素数的无限性保证任意下标都有本项和下一项。",
+      "quantifiers": "每个自然数指标都确定一个素数，所取的下一项使用后继指标。",
+      "scope_and_credit": "原论文导言给出第若干个素数的记号。冻结稿调整起始编号后保留同样的实际素数间隔序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小素数二的自然对数已经严格为正，下标零也适用。",
+      "clause": "natural-log",
+      "conclusion": "自然对数及其平方严格为正。平方可作为归一化间隔的分母。",
+      "definitions": "先把本项素数转换为实数，再取实自然对数。",
+      "dependencies": "此处使用 Mathlib 的实自然对数和自然数到实数的标准转换。",
+      "hypotheses": "每个素数至少为二，所以对数的真数大于一。",
+      "nonvacuity": "比较尺度在每个指标处都严格为正，形成有效的间隔比值。",
+      "quantifiers": "对每个受约束的指标，都取同一对相邻素数中较小者的自然对数。",
+      "scope_and_credit": "式（4）的对数以较小素数为自变量。冻结稿明确采用自然对数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意有限个早期指标都可留在阈值之前，阈值本身属于被约束的范围。",
+      "clause": "asymptotic-bound",
+      "conclusion": "大 O 界给出冻结的不等式。反过来，冻结的不等式也给出相同的大 O 界。",
+      "definitions": "自然数趋于无穷时，大 O 表示在某个共同阈值之后，以一个常数控制量的绝对值。",
+      "dependencies": "上游主陈述采用自然数上的趋于无穷滤子。该滤子的最终条件可写成自然数阈值。",
+      "hypotheses": "间隔严格为正且对数平方严格为正，故大 O 定义中两侧的绝对值都可去掉。",
+      "nonvacuity": "每个有限阈值以上仍有无穷多个素数间隔。",
+      "quantifiers": "先选定一个正实常数和一个自然数阈值，再要求阈值起的每个指标都满足界。",
+      "scope_and_credit": "式（4）是克拉梅尔对实际素数提出的猜想。第一节的上极限等于一是随机模型中的几乎必然结论。把等于一的结论推广到实际素数会给出严格强于本站的主张。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值处适用不等式。允许阈值为零，也允许选择更大的阈值。",
+      "clause": "uniform-tail",
+      "conclusion": "固定的单个常数提供最终一致上界。任一大 O 常数若需保证严格为正，都可换成一个更大的正常数。",
+      "definitions": "常数是实数且严格为正。阈值和被约束指标都是自然数。",
+      "dependencies": "此处使用实数的严格序和自然数的非严格序。",
+      "hypotheses": "对每个大于或等于阈值的指标，均要求后续所写的不等式。",
+      "nonvacuity": "任何自然数阈值及其所有后继都对应实际素数间隔。",
+      "quantifiers": "常数和阈值的存在量词位于指标的全称量词之前。因此同一个常数约束整个尾部。",
+      "scope_and_credit": "格兰维尔在印刷第 24 页式（20）后的筛模型讨论中预测了大于一的常数下界。这样的下界会与上极限等于一冲突，且与存在某个最终上界相容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若阈值为零，首项的间隔是三减二，其比较尺度是二的自然对数平方。",
+      "clause": "gap-inequality",
+      "conclusion": "非严格不等号要求相邻素数差至多为较小素数的自然对数平方乘以常数。",
+      "definitions": "左侧在实数中用下一项减本项。右侧先平方本项的自然对数，再乘正实常数。",
+      "dependencies": "此处使用实数转换保持次序和自然数有序减法与实数减法的一致性。",
+      "hypotheses": "下一项素数严格大于本项，因此实数差为正。上游用自然数减法定义间隔，在此递增顺序下，先做自然数减法再转为实数得到同一间隔。",
+      "nonvacuity": "每个被约束指标都给出一个正的实际间隔和一个正的比较尺度。",
+      "quantifiers": "每个达到阈值的指标共用同一乘法常数。",
+      "scope_and_credit": "贝克、哈曼和平特兹的无条件上界与尼杰尔斯基形式化的黎曼猜想条件上界都采用增长更快的尺度。《大素数间隔下界的改进》定理 1.1 给出的是最大间隔的下界，其给出的尺度小于对数平方量级。这些引文作为相关进展登记。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c016e0107afed0a694dfa07cfed1dd1b7f3ff6a65dc6368b7cca8314218f8e92",
+  "repository": "lean4human/L4H-20261212-192803-2BF3-CramerConjectureOnPrimeGaps",
+  "reviewer_operation": "site-review--X56UavCBVJfblnu80noSud9OVJ5oe72GkTu12a0Qkk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原论文导言第 23 页定义了实际素数的记号。第 24 页用启发式语气引出式（4），并在页末讨论如果该关系得到证明会有什么推论。式（4）给出了完整的上界问题。冻结目标保留实际素数、相邻差、较小素数的自然对数平方以及最终一致上界。严格正性使绝对值界与单边界等价，编号的整体平移只改变起始指标。上游固定文件第 89 至 95 行登记的是同一大 O 猜想。双语题面和假设与管理记录一致，二十处公式均用指定的 KaTeX 成功解析。",
+  "source_digest": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde",
+  "target_id": "proposition"
+}
