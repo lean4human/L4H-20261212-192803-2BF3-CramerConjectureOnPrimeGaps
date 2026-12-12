@@ -24,6 +24,30 @@
           "value": "将实际相邻素数差的渐近统一上界固定为封闭命题，以便针对同一命题验证证明或否证。"
         }
       },
+      "review": {
+        "boundary_cases": "从一编号改为从零编号只移动阈值。阈值允许为零，且阈值处包含在约束内。如果要把最终上界延伸到全部下标，可以增大常数以覆盖有限个前缀比值。",
+        "correspondence": {
+          "conclusion": "存在一个正实常数，使每个达到阈值的相邻素数差都至多为该常数乘以较小素数的自然对数平方。",
+          "correspondence": "大 O 的绝对值界可化为题面的单边界，因为素数严格递增且对数平方为正。上游主陈述中的自然数最终条件对应达到一个共同阈值。",
+          "definitions": "按从小到大的顺序枚举素数，将最小素数二放在下标零处。间隔是下一项减去本项，取本项的自然对数作为比较尺度。",
+          "hypotheses": "指标取自然数。对每个达到同一个自然数阈值的指标都要求不等式成立。命题针对实际素数，无条件地提出这个上界。",
+          "reviewer": "site-review--X56UavCBVJfblnu80noSud9OVJ5oe72GkTu12a0Qkk",
+          "scope": "本站固定式（4）的渐近统一上界。第一节印刷第 27 至 28 页证明随机模型中的归一化间隔上极限几乎必然等于一，并据此启发对实际素数的预测。实际素数的上极限若等于一，取任意大于一的常数即可得到本站上界。本站上界仅给出归一化间隔最终有界，无法确定上极限的数值。",
+          "source_statement": "克拉梅尔在一九三六年论文导言印刷第 24 页的式（4）提出，对实际相邻素数之差采用较小素数自然对数平方量级的渐近上界。"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的素数谓词、递增枚举、自然数与实数运算和实自然对数。上游主陈述提供同一猜想的大 O 表述。Lean 编译和目标展开由服务端核验。",
+        "domains": "素数和指标属于自然数。间隔在两项分别转换为实数后相减。常数、对数及其平方都在实数中取值。",
+        "evidence": {
+          "audit_sha256": "d4d3121eca9ba393b5933c271a9847c671992854bdc61d4427e942fbce773229",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c016e0107afed0a694dfa07cfed1dd1b7f3ff6a65dc6368b7cca8314218f8e92"
+        },
+        "nonvacuity": "素数有无穷多个，因此任意有限阈值之后都有无穷多个实际间隔。每个素数至少为二，故自然对数的平方始终严格为正。",
+        "preparer": "site-publication-61216ea24891b33ca39122124e66b4ac4d4283e5",
+        "reviewer": "site-review--X56UavCBVJfblnu80noSud9OVJ5oe72GkTu12a0Qkk",
+        "source_sha256": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde",
+        "target_digest": "6a7a27195f3d0a47e00d9ca6cdbe36746bbbeb3d5022b2bdf75448e4c3ad9c24"
+      },
       "source": {
         "authors": [
           "Harald Cramér"
@@ -34,7 +58,7 @@
         "revision": "61216ea24891b33ca39122124e66b4ac4d4283e5",
         "sha256": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a7a27195f3d0a47e00d9ca6cdbe36746bbbeb3d5022b2bdf75448e4c3ad9c24"
     }
   }
