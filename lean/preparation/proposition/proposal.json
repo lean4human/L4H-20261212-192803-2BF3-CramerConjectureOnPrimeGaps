@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ denote the primes in increasing order, indexed by $n\\in\\mathbb{N}$ with $p_0=2$.",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\log$ 表示自然对数。",
+      "id": "natural-log",
+      "lean_fragment": "Real.log (Nat.nth Nat.Prime n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following estimate hold as $n\\to\\infty$?\n\n$$p_{n+1}-p_n=O\\bigl((\\log p_n)^2\\bigr)$$",
+      "id": "asymptotic-bound",
+      "lean_fragment": "∃ (C : ℝ) (N : ℕ), 0 < C ∧\n  ∀ n : ℕ, N ≤ n →\n    (Nat.nth Nat.Prime (n + 1) : ℝ) - (Nat.nth Nat.Prime n : ℝ) ≤\n      C * (Real.log (Nat.nth Nat.Prime n : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，是否存在正实常数 $C$ 和指标 $N$，使得对每个 $n\\ge N$ 都有 $p_{n+1}-p_n\\le C(\\log p_n)^2$？",
+      "id": "uniform-tail",
+      "lean_fragment": "∃ (C : ℝ) (N : ℕ), 0 < C ∧\n  ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p_{n+1}-p_n\\le C(\\log p_n)^2$",
+      "id": "gap-inequality",
+      "lean_fragment": "(Nat.nth Nat.Prime (n + 1) : ℝ) - (Nat.nth Nat.Prime n : ℝ) ≤\n      C * (Real.log (Nat.nth Nat.Prime n : ℝ)) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61216ea24891b33ca39122124e66b4ac4d4283e5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the positive constant, the starting index, and the bound on every subsequent gap explicit. It uses the increasing sequence of actual primes, starting with two at index zero.",
+      "credit": "Harald Cramér proposed the upper bound in his 1936 paper. Andrew Granville later gave a different heuristic prediction for the limit superior of the normalized gaps.",
+      "motivation": "The conjecture asks how large the gap between consecutive primes can be. It proposes that the square of the natural logarithm of the smaller prime controls every sufficiently late gap with a single constant.",
+      "statement": "Does the following estimate hold as $n\\to\\infty$?\n\n$$p_{n+1}-p_n=O\\bigl((\\log p_n)^2\\bigr)$$\n\nEquivalently, do there exist a positive real constant $C$ and an index $N$ such that $p_{n+1}-p_n\\le C(\\log p_n)^2$ for every $n\\ge N$?",
+      "title": "Cramér’s Conjecture on Prime Gaps"
+    },
+    "zh": {
+      "contribution": "形式化明确了正实常数、起始指标以及每个后续间隔须满足的上界。它使用从下标零的素数二开始的实际素数递增序列。",
+      "credit": "哈拉尔德·克拉梅尔在一九三六年的论文中提出这个上界。安德鲁·格兰维尔后来对归一化间隔的上极限给出了不同的启发式预测。",
+      "motivation": "这个猜想问相邻素数的间隔能有多大。它提出从某一项起，可以用同一个常数乘以较小素数的自然对数平方来控制所有间隔。",
+      "statement": "当 $n\\to\\infty$ 时，下列估计是否成立？\n\n$$p_{n+1}-p_n=O\\bigl((\\log p_n)^2\\bigr)$$\n\n等价地，是否存在正实常数 $C$ 和指标 $N$，使得对每个 $n\\ge N$ 都有 $p_{n+1}-p_n\\le C(\\log p_n)^2$？",
+      "title": "克拉梅尔素数间隔猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192803-2BF3-CramerConjectureOnPrimeGaps",
+  "review_scope": {
+    "boundary_cases": "从一编号改为从零编号只移动阈值。阈值允许为零，且阈值处包含在约束内。如果要把最终上界延伸到全部下标，可以增大常数以覆盖有限个前缀比值。",
+    "correspondence": {
+      "conclusion": "存在一个正实常数，使每个达到阈值的相邻素数差都至多为该常数乘以较小素数的自然对数平方。",
+      "correspondence": "大 O 的绝对值界可化为题面的单边界，因为素数严格递增且对数平方为正。上游主陈述中的自然数最终条件对应达到一个共同阈值。",
+      "definitions": "按从小到大的顺序枚举素数，将最小素数二放在下标零处。间隔是下一项减去本项，取本项的自然对数作为比较尺度。",
+      "hypotheses": "指标取自然数。对每个达到同一个自然数阈值的指标都要求不等式成立。命题针对实际素数，无条件地提出这个上界。",
+      "reviewer": "site-review--X56UavCBVJfblnu80noSud9OVJ5oe72GkTu12a0Qkk",
+      "scope": "本站固定式（4）的渐近统一上界。第一节印刷第 27 至 28 页证明随机模型中的归一化间隔上极限几乎必然等于一，并据此启发对实际素数的预测。实际素数的上极限若等于一，取任意大于一的常数即可得到本站上界。本站上界仅给出归一化间隔最终有界，无法确定上极限的数值。",
+      "source_statement": "克拉梅尔在一九三六年论文导言印刷第 24 页的式（4）提出，对实际相邻素数之差采用较小素数自然对数平方量级的渐近上界。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的素数谓词、递增枚举、自然数与实数运算和实自然对数。上游主陈述提供同一猜想的大 O 表述。Lean 编译和目标展开由服务端核验。",
+    "domains": "素数和指标属于自然数。间隔在两项分别转换为实数后相减。常数、对数及其平方都在实数中取值。",
+    "nonvacuity": "素数有无穷多个，因此任意有限阈值之后都有无穷多个实际间隔。每个素数至少为二，故自然对数的平方始终严格为正。",
+    "preparer": "site-publication-61216ea24891b33ca39122124e66b4ac4d4283e5",
+    "reviewer": "site-review--X56UavCBVJfblnu80noSud9OVJ5oe72GkTu12a0Qkk",
+    "source_sha256": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde",
+    "target_digest": "6a7a27195f3d0a47e00d9ca6cdbe36746bbbeb3d5022b2bdf75448e4c3ad9c24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harald Cramér"
+    ],
+    "locator": "Acta Arithmetica 2 (1936), Introduction, printed page 24, equation (4), on the left of scan page 2.",
+    "path": "README.md",
+    "prior_credit": "Harald Cramér proposed the upper bound. Baker, Harman and Pintz proved a weaker unconditional upper bound in 2001. Skyler Niedzielski formalized Cramér’s weaker upper bound under the Riemann hypothesis in 2026. The recent manuscript Improved Long Gaps Between Primes gives a lower bound for maximal gaps.",
+    "revision": "61216ea24891b33ca39122124e66b4ac4d4283e5",
+    "sha256": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde"
+  },
+  "source_digest": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde",
+  "sources": {
+    "README.md": {
+      "sha256": "f0785084ffed87decfcb0ef52a68c130e96181d5715cf8882ecaeee302946dde"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ (C : ℝ) (N : ℕ), 0 < C ∧\n  ∀ n : ℕ, N ≤ n →\n    (Nat.nth Nat.Prime (n + 1) : ℝ) - (Nat.nth Nat.Prime n : ℝ) ≤\n      C * (Real.log (Nat.nth Nat.Prime n : ℝ)) ^ 2\n)\n",
+    "state": "preparing",
+    "target_digest": "6a7a27195f3d0a47e00d9ca6cdbe36746bbbeb3d5022b2bdf75448e4c3ad9c24"
+  },
+  "target_id": "proposition"
+}
